@@ -9,6 +9,7 @@ import no.nav.klage.lookup.config.CacheConfiguration.Companion.IDENT_TO_AKTOER_I
 import no.nav.klage.lookup.config.CacheConfiguration.Companion.PERSON
 import no.nav.klage.lookup.config.CacheConfiguration.Companion.PERSON_EXTERNAL
 import no.nav.klage.lookup.service.kabalapi.KabalApiService
+import no.nav.klage.lookup.service.pdl.PDLPersonNotFoundException
 import no.nav.klage.lookup.service.pdl.PdlFacade
 import no.nav.klage.lookup.service.pdl.PersonWithAllInfo
 import no.nav.klage.lookup.service.pdl.toPerson
@@ -42,7 +43,7 @@ class PersonService(
     }
 
     @Cacheable(PERSON)
-    @Retryable
+    @Retryable(excludes = [PDLPersonNotFoundException::class])
     fun getPersonWithAllInfo(fnr: String): PersonWithAllInfo =
         meterRegistry.timedCall(timerName = PERSON_TIMER, method = ::getPersonWithAllInfo.name) {
             toPersonWithAllInfo(
@@ -55,7 +56,13 @@ class PersonService(
         cacheNames = [PERSON_EXTERNAL],
         key = "{#fnr, #tema, @tokenUtil.getSubjectFromTokenXToken()}",
     )
-    @Retryable
+    @Retryable(
+        excludes = [
+            PDLPersonNotFoundException::class,
+            FullmaktInputException::class,
+            FullmaktMissingAccessException::class,
+        ],
+    )
     fun getPerson(
         fnr: String,
         tema: Tema?,
