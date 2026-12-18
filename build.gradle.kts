@@ -44,6 +44,7 @@ dependencies {
     }
     implementation("org.eclipse.jetty.http2:jetty-http2-server")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("io.opentelemetry:opentelemetry-api")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
     implementation("org.springframework.boot:spring-boot-starter-cache")
