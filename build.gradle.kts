@@ -86,6 +86,12 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter:$testContainersVersion")
     testImplementation("io.mockk:mockk:$mockkVersion")
     testImplementation("com.ninja-squad:springmockk:$springMockkVersion")
+
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-jre") {
+            because("CVE-2026-102554, Confluent 8.4.1 still pulls 32.0.1-jre")
+        }
+    }
 }
 
 ktlint {
