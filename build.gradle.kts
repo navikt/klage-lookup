@@ -7,19 +7,19 @@ val ktlintVersion = "1.8.0"
 val testContainersVersion = "2.0.5"
 val klageKodeverkVersion = "3.4.6"
 val springMockkVersion = "5.0.1"
-val mockkVersion = "1.14.11"
+val mockkVersion = "1.14.13"
 val klageAuthVersion = "0.4.0"
 val logstashVersion = "9.0"
-val springDocVersion = "3.1.1"
+val springDocVersion = "3.3.0"
 val confluentVersion = "8.2.0"
 
 plugins {
-    val kotlinVersion = "2.4.21"
+    val kotlinVersion = "2.5.0"
     kotlin("jvm") version kotlinVersion
     kotlin("plugin.spring") version kotlinVersion
     id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("dev.detekt") version "2.0.0-alpha.8"
 }
 
@@ -40,7 +40,7 @@ dependencies {
         implementation("org.xerial.snappy:snappy-java:1.1.10.12") {
             because("CVE-2026-93451, CVE-2026-108106")
         }
-        implementation("at.yawk.lz4:lz4-java:1.11.4") {
+        implementation("at.yawk.lz4:lz4-java:1.16.0") {
             because("CVE-2026-106451")
         }
     }
@@ -88,7 +88,7 @@ dependencies {
     testImplementation("com.ninja-squad:springmockk:$springMockkVersion")
 
     constraints {
-        implementation("com.google.guava:guava:33.7.2-jre") {
+        implementation("com.google.guava:guava:33.8.0-jre") {
             because("CVE-2026-102554, Confluent 8.4.1 still pulls 32.0.1-jre")
         }
     }
